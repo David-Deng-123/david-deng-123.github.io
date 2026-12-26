@@ -1,0 +1,31 @@
+---
+const {title="David deng"} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} · 随笔</title>
+<link rel="canonical" href={Astro.url}/>
+<link rel="icon" href="/sun.svg"/>
+</head>
+<body>
+<header><a href="/" class="name"><img width="25" height="25" src="/sun.svg" alt=""/>David deng</a><a href="https://github.com/David-Deng-123">GitHub ↗</a></header>
+<main><slot/></main>
+<footer><span>© {new Date().getFullYear()} David deng</span><a href="https://github.com/David-deng-yeah">旧 GitHub 账号 ↗</a></footer>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}
+body{max-width:900px;width:88%;margin:auto;background:#faf9f4;color:#1d3935;font:16px/1.8 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:32px 0;font-size:15px}
+.name{display:flex;align-items:center;gap:10px;font: bold 23px Georgia,serif}
+footer{margin-top:90px;border-top:1px solid #ced7ce;padding:24px 0;font-size:14px;color:#536962}
+a{color:inherit;text-decoration:none}
+a:hover,article a{color:#b03e1f;text-decoration:underline;text-underline-offset:4px}
+article{max-width:680px;margin:40px auto;overflow-wrap:anywhere}
+article img{max-width:100%}
+pre{overflow:auto;padding:16px}
+time{font:14px monospace;color:#566a65}
+</style>

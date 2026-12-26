@@ -1,0 +1,9 @@
+---
+import Layout from '../../Layout.astro';
+import {posts} from '../../posts.js';
+export function getStaticPaths(){
+ return posts.map(post=>({params:{slug:post.slug},props:post}));
+}
+const {title,date,Content}=Astro.props;
+---
+<Layout title={title}><article><a href="/">← 全部文章</a><h1>{title}</h1><time>{date}</time><Content/></article></Layout>
